@@ -9,7 +9,7 @@ import { usePublicArticles, usePublicProjects } from "@/lib/public-content";
 const Universe = lazy(() => import("./FounderUniverse3D").then(m => ({default:m.FounderUniverse3D})));
 
 const ventures = [
-  { name:"Yomi Visuals HQ", category:"Creative direction / photography", phase:"CREATING", href:"/companies/yomi-visuals", image:"/media/yomi-portrait-1080.webp", icon:Camera },
+  { name:"Yomi Visuals HQ", category:"Creative direction / photography", phase:"CREATING", href:"/companies/yomi-visuals", image:"", icon:Camera },
   { name:"YV Studios Africa", category:"Creative production spaces", phase:"OPERATING", href:"https://yvstudios.ng", image:"/media/the-oria-space-1080.webp", icon:Layers3 },
   { name:"TRYSA", category:"Business operating system", phase:"BUILDING", href:"https://trysa.app", image:"", icon:Code2 },
   { name:"PlayBaaq", category:"Artists / music / entertainment", phase:"BUILDING", href:"/projects", image:"", icon:Film },
@@ -49,6 +49,20 @@ export function FounderIdentityExperience() {
   };
   const {articles}=usePublicArticles(3);
   const projects=usePublicProjects().slice(0,3);
+  const imageKey = (src: string) =>
+    src.split(/[?#]/)[0].replace(/(?:-\d+w?)?\.(?:avif|webp|jpe?g|png)$/i, "");
+  const usedImages = new Set(
+    ["/media/yomi-portrait-1080.webp", "/media/studio-portrait-1080.webp", ...ventures.map(({ image }) => image)]
+      .filter(Boolean)
+      .map(imageKey),
+  );
+  const projectCards = projects.map((project, index) => {
+    const fallbacks = ["/media/monochrome-1080.webp", "/media/interior-light-1080.webp"];
+    const image = [project.image, ...fallbacks.slice(index), ...fallbacks.slice(0, index)]
+      .find((src) => src && !usedImages.has(imageKey(src)));
+    if (image) usedImages.add(imageKey(image));
+    return { project, image };
+  });
   return <div className="identity-v2 text-[#f5f5f5]">
     <section className="relative isolate overflow-hidden bg-[#090909] pb-12 pt-24 sm:min-h-[92svh] sm:pb-20 sm:pt-40" aria-labelledby="identity-title">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,rgba(180,180,180,0.10),transparent_46%),radial-gradient(ellipse_at_10%_10%,rgba(180,180,180,0.08),transparent_55%)]"/>
@@ -154,8 +168,8 @@ export function FounderIdentityExperience() {
           <Entry href="/projects" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/20 px-5 text-xs uppercase tracking-widest">View all projects <ArrowUpRight className="h-4 w-4"/></Entry>
         </motion.div>
         <div className="mt-11 grid gap-4 md:grid-cols-3">
-          {projects.map((p,i)=><motion.article {...anim(i*.08)} key={p.slug} className="overflow-hidden rounded-[2rem] border border-black/10 bg-white">
-            <div className="overflow-hidden bg-[#dddddd]"><img onError={onArchiveError} alt={p.title} loading="lazy" src={p.image || ["/media/the-oria-space-1080.webp","/media/monochrome-1080.webp","/media/interior-light-1080.webp"][i%3]} className="aspect-[4/4.5] w-full object-cover grayscale transition duration-700 hover:scale-[1.04]"/></div>
+          {projectCards.map(({ project: p, image },i)=><motion.article {...anim(i*.08)} key={p.slug} className="overflow-hidden rounded-[2rem] border border-black/10 bg-white">
+            {image && <div className="overflow-hidden bg-[#dddddd]"><img onError={onArchiveError} alt={p.title} loading="lazy" src={image} className="aspect-[4/4.5] w-full object-cover grayscale transition duration-700 hover:scale-[1.04]"/></div>}
             <div className="p-6"><span className="text-[10px] uppercase tracking-[.2em] text-[#777777]">{p.tag} · {p.year}</span><h3 className="mt-3 text-2xl font-semibold tracking-tight">{p.title}</h3><p className="mt-3 line-clamp-3 text-sm leading-6 text-[#666666]">{p.body}</p></div>
           </motion.article>)}
         </div>
