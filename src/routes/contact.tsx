@@ -5,6 +5,8 @@ import { Section, Reveal } from "@/components/ui-primitives";
 import { CONTACT, CONTACT_CATEGORIES, SOCIALS } from "@/lib/site-data";
 import { EnquiryForm } from "@/components/ecosystem/EnquiryForm";
 
+const MEETING_URL = "https://meetings-eu1.hubspot.com/yomi-onalaru";
+
 const CategorySchema = z.object({ category: z.string().optional() }).partial();
 
 export const Route = createFileRoute("/contact")({
@@ -40,6 +42,12 @@ function Contact() {
           <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
             For speaking, consulting, creative direction, partnerships, press, technology and photography — the inbox is open.
           </p>
+          <a
+            href={MEETING_URL}
+            className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-black transition hover:bg-gold/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:w-auto"
+          >
+            Book a meeting
+          </a>
         </Reveal>
       </section>
 
