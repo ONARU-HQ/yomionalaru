@@ -50,32 +50,32 @@ export function FounderIdentityExperience() {
   const {articles}=usePublicArticles(3);
   const projects=usePublicProjects().slice(0,3);
   return <div className="identity-v2 text-[#f5f5f5]">
-    <section className="relative isolate min-h-[92svh] overflow-hidden bg-[#090909] pb-20 pt-32 sm:pt-40" aria-labelledby="identity-title">
+    <section className="relative isolate overflow-hidden bg-[#090909] pb-12 pt-24 sm:min-h-[92svh] sm:pb-20 sm:pt-40" aria-labelledby="identity-title">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_80%,rgba(180,180,180,0.10),transparent_46%),radial-gradient(ellipse_at_10%_10%,rgba(180,180,180,0.08),transparent_55%)]"/>
       <div className="pointer-events-none absolute inset-0 z-0 opacity-80" aria-hidden>
         <Suspense fallback={<div className="absolute inset-0 bg-[radial-gradient(circle_at_58%_45%,rgba(160,160,160,.12),transparent_55%)]"/>}>
           {showUniverse && <Universe/>}
         </Suspense>
       </div>
-      <div className="relative z-10 mx-auto grid min-h-[65svh] max-w-7xl items-center gap-8 px-6 lg:grid-cols-[1.07fr_0.93fr] lg:gap-12">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-5 sm:min-h-[65svh] sm:gap-8 sm:px-6 lg:grid-cols-[1.07fr_0.93fr] lg:gap-12">
         <div className="relative z-20 max-w-[690px]">
           <motion.div {...anim()}><Eyebrow>Independent creative / Founder / Builder</Eyebrow></motion.div>
-          <motion.h1 {...anim(0.08)} id="identity-title" className="mt-8 font-sans text-[clamp(3.8rem,10.5vw,9.3rem)] font-medium leading-[0.84] tracking-[-0.085em]">
+          <motion.h1 {...anim(0.08)} id="identity-title" className="mt-5 font-sans text-[clamp(3rem,12vw,4.5rem)] sm:mt-8 sm:text-[clamp(3.8rem,10.5vw,9.3rem)] font-medium leading-[0.84] tracking-[-0.085em]">
             One life.<br/><span className="text-[#d3d3d3]">Many</span><br/>worlds.
           </motion.h1>
-          <motion.p {...anim(0.16)} className="mt-8 max-w-md text-base leading-7 text-[#bdbdbd] sm:text-lg">
+          <motion.p {...anim(0.16)} className="mt-5 max-w-md text-base sm:mt-8 leading-7 text-[#bdbdbd] sm:text-lg">
             I’m Yomi Onalaru. Photographer turned creative director, founder and product builder.
             My work moves between imagery, software, businesses and the ideas connecting them.
           </motion.p>
-          <motion.div {...anim(0.24)} className="mt-8 flex flex-wrap gap-3">
-            <a href="/journey" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ffffff] px-6 text-xs font-semibold uppercase tracking-[.15em] text-black transition hover:bg-[#dddddd]">Enter the 3D journey <ArrowDownRight className="h-4 w-4"/></a>
-            <Link to="/projects" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 bg-black/30 px-6 text-xs uppercase tracking-[.14em] transition hover:border-white">Selected work <ArrowUpRight className="h-4 w-4"/></Link>
+          <motion.div {...anim(0.24)} className="mt-6 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+            <a href="/journey" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#ffffff] px-6 text-xs font-semibold uppercase tracking-[.15em] text-black transition hover:bg-[#dddddd]">Enter the 3D journey <ArrowDownRight className="h-4 w-4"/></a>
+            <Link to="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-black/30 px-6 text-xs uppercase tracking-[.14em] transition hover:border-white">Selected work <ArrowUpRight className="h-4 w-4"/></Link>
           </motion.div>
         </div>
-        <motion.div {...anim(0.12)} className="relative mx-auto w-full max-w-[490px] pb-10 sm:pb-0" aria-label="Featured personal profile">
+        <motion.div {...anim(0.12)} className="relative mx-auto w-full max-w-[490px]" aria-label="Featured personal profile">
           <div className="relative overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#252525]/85 p-3 shadow-[0_35px_110px_rgba(0,0,0,0.44)] backdrop-blur-xl">
             <div className="relative overflow-hidden rounded-[1.3rem] bg-[#161616]">
-              <img onError={onArchiveError} src="/media/yomi-portrait-1080.webp" srcSet="/media/yomi-portrait-640.webp 640w,/media/yomi-portrait-1080.webp 1080w" sizes="(max-width:768px) 92vw,460px" width="600" height="720" alt="Portrait from Yomi Onalaru's existing media library" fetchPriority="high" className="aspect-[4/4.4] w-full object-cover object-top grayscale"/>
+              <img onError={onArchiveError} src="/media/yomi-portrait-1080.webp" srcSet="/media/yomi-portrait-640.webp 640w,/media/yomi-portrait-1080.webp 1080w" sizes="(max-width:768px) 92vw,460px" width="600" height="720" alt="Portrait from Yomi Onalaru's existing media library" fetchPriority="high" className="aspect-[4/4] w-full sm:aspect-[4/4.4] object-cover object-top grayscale"/>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/75 to-transparent px-6 pb-7 pt-24">
                 <Eyebrow>The living profile</Eyebrow>
                 <h2 className="mt-2 text-3xl font-semibold tracking-tight">Yomi Onalaru</h2>
@@ -86,26 +86,26 @@ export function FounderIdentityExperience() {
               <span className="rounded-xl bg-white/5 px-2 py-3">Create</span><span className="rounded-xl bg-white/5 px-2 py-3">Build</span><span className="rounded-xl bg-white/5 px-2 py-3">Share</span>
             </div>
           </div>
-          <span className="absolute -left-3 top-12 rounded-2xl border border-white/15 bg-[#242424]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-md sm:-left-6">Lagos, Nigeria <span className="ml-2 text-[#ffffff]">●</span></span>
-          <span className="absolute -right-2 bottom-24 rounded-2xl border border-white/15 bg-[#202020]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-md sm:-right-6">From lens to code ↗</span>
+          <span className="absolute top-12 hidden sm:block rounded-2xl border border-white/15 bg-[#242424]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-md sm:-left-6">Lagos, Nigeria <span className="ml-2 text-[#ffffff]">●</span></span>
+          <span className="absolute bottom-24 hidden sm:block rounded-2xl border border-white/15 bg-[#202020]/90 px-4 py-3 text-xs shadow-xl backdrop-blur-md sm:-right-6">From lens to code ↗</span>
         </motion.div>
       </div>
-      <div className="relative z-10 mx-auto flex max-w-7xl justify-between px-6 pt-7 text-[10px] uppercase tracking-[0.22em] text-white/50">
+      <div className="relative z-10 mx-auto hidden max-w-7xl justify-between px-6 pt-7 sm:flex text-[10px] uppercase tracking-[0.22em] text-white/50">
         <span>Chapter 01 / Identity</span><span>Scroll to explore ↓</span>
       </div>
     </section>
 
 
-    <section id="the-journey" className="bg-[#f2f2f2] px-6 py-24 text-[#151515] md:py-32" aria-labelledby="journey-title">
+    <section id="the-journey" className="bg-[#f2f2f2] px-5 py-16 sm:px-6 sm:py-24 text-[#151515] md:py-32" aria-labelledby="journey-title">
       <div className="mx-auto max-w-7xl">
         <motion.div {...anim()} className="flex flex-col justify-between gap-6 border-b border-black/15 pb-12 md:flex-row md:items-end">
           <div><span className="text-[10px] font-semibold uppercase tracking-[.3em] text-[#686868]">02 / The journey</span>
-            <h2 id="journey-title" className="mt-4 max-w-3xl text-[clamp(3.1rem,8vw,6.5rem)] font-semibold leading-[.94] tracking-[-.07em]">The camera<br/>was the beginning.</h2>
+            <h2 id="journey-title" className="mt-4 max-w-3xl text-[clamp(2.6rem,8vw,6.5rem)] font-semibold leading-[.94] tracking-[-.07em]">The camera<br/>was the beginning.</h2>
           </div>
           <p className="max-w-sm text-sm leading-7 text-[#666666]">A documentary-style timeline of the work, creative spaces, businesses and software that followed. Each chapter builds on the last.</p>
         </motion.div>
         <div className="mt-10 grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
-          <motion.article {...anim()} className="relative min-h-[520px] overflow-hidden rounded-[1.5rem] bg-[#202020]">
+          <motion.article {...anim()} className="relative min-h-[380px] overflow-hidden sm:min-h-[520px] rounded-[1.5rem] bg-[#202020]">
             <img onError={onArchiveError} src="/media/studio-portrait-1080.webp" alt="Creative portrait from Yomi's photography archive" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-85 grayscale"/>
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/10"/>
             <div className="absolute bottom-8 left-8 right-8 text-white">
@@ -125,7 +125,7 @@ export function FounderIdentityExperience() {
       </div>
     </section>
 
-    <section className="bg-[#101010] px-6 py-24 md:py-32" id="my-world" aria-labelledby="world-title">
+    <section className="bg-[#101010] px-5 py-16 sm:px-6 sm:py-24 md:py-32" id="my-world" aria-labelledby="world-title">
       <div className="mx-auto max-w-7xl">
         <motion.div {...anim()} className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div><Eyebrow>03 / Things I am building</Eyebrow><h2 id="world-title" className="mt-4 max-w-3xl text-[clamp(3.2rem,7.5vw,6.8rem)] font-semibold leading-[.94] tracking-[-.07em]">A connected<br/><span className="text-[#ffffff]">universe.</span></h2></div>
@@ -147,7 +147,7 @@ export function FounderIdentityExperience() {
       </div>
     </section>
 
-    <section className="bg-[#f5f5f5] px-6 py-24 text-[#151515] md:py-32" aria-labelledby="work-title">
+    <section className="bg-[#f5f5f5] px-5 py-16 sm:px-6 sm:py-24 text-[#151515] md:py-32" aria-labelledby="work-title">
       <div className="mx-auto max-w-7xl">
         <motion.div {...anim()} className="flex flex-wrap items-end justify-between gap-6">
           <div><span className="text-[10px] uppercase tracking-[.3em] text-[#666666]">04 / Selected work</span><h2 id="work-title" className="mt-4 text-[clamp(3rem,7.5vw,6.5rem)] font-semibold leading-[.94] tracking-[-.07em]">Work that<br/>speaks first.</h2></div>
@@ -162,7 +162,7 @@ export function FounderIdentityExperience() {
       </div>
     </section>
 
-    <section className="bg-[#eeeeee] px-6 py-24 text-[#111111] md:py-32" aria-labelledby="thinking-title">
+    <section className="bg-[#eeeeee] px-5 py-16 sm:px-6 sm:py-24 text-[#111111] md:py-32" aria-labelledby="thinking-title">
       <div className="mx-auto max-w-7xl">
         <div className="grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr]">
           <motion.div {...anim()}><span className="text-[10px] font-semibold uppercase tracking-[.3em]">05 / Thinking in public</span>
