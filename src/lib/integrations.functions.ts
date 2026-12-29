@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 /**
  * Integration service layer.
@@ -68,8 +69,15 @@ export const getIntegrationData = createServerFn({ method: "GET" })
   });
 
 /** Trigger a sync of every enabled integration (used by the Command Center). */
-export const syncIntegrations = createServerFn({ method: "POST" }).handler(
-  async (): Promise<{ key: string; ok: boolean; error: string | null }[]> => {
+export const syncIntegrations = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(
+  async ({ context }): Promise<{ key: string; ok: boolean; error: string | null }[]> => {
+    const { data: staff, error } = await context.supabase
+      .from("staff").select("role").eq("user_id", context.userId).maybeSingle();
+    if (error || !staff || !["owner", "admin"].includes(staff.role)) {
+      throw new Error("Forbidden: website owner or admin required");
+    }
     const { runIntegrationSync } = await import("@/lib/integrations.server");
     return runIntegrationSync();
   },
