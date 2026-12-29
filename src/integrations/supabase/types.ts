@@ -1496,3 +1496,20 @@ export const Constants = {
     },
   },
 } as const
+
+// The shared ONARU OS project stores this site's data in the website schema.
+// These legacy CMS types describe the intended interface, not proof that every
+// table has been migrated. The staff table is the authoritative live role source.
+export type WebsiteDatabase = {
+  __InternalSupabase: Database["__InternalSupabase"];
+  website: Omit<Database["public"], "Tables"> & {
+    Tables: Database["public"]["Tables"] & {
+      staff: {
+        Row: { user_id: string; role: string; created_at: string };
+        Insert: { user_id: string; role: string; created_at?: string };
+        Update: { user_id?: string; role?: string; created_at?: string };
+        Relationships: [];
+      };
+    };
+  };
+};

@@ -15,6 +15,7 @@ function publicClient() {
   const url = process.env["SUPABASE_URL"]!;
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   return createClient(url, key, {
+    db: { schema: "website" },
     auth: { persistSession: false },
     global: {
       fetch: (input, init) => {
